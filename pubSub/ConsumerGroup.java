@@ -15,6 +15,7 @@ public class ConsumerGroup {
         this.groupId = groupId;
         this.topic = topic;
     }
+
     //join //leave //rebalance
 
     public synchronized Consumer join(String consumerId){

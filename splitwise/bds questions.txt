@@ -1,0 +1,101 @@
+
+studio- dealer tool ui - api
+we have other common services-table service, cms, dealer service, math random generator
+
+bds - gametype BD-filter on the basis of gametype-both producer and consumer
+      update the round status
+      game logic is written here - action taken here
+	1.normal
+	2.mini bonus
+	3.speen wheel
+	4.save data in the db and send the event to kafka
+	5.rotation of wheel per second
+	6.jackpot round
+
+
+
+
+
+
+
+back office -store data and take actions-every round we send message
+
+ts- quart scheduler store all configurations
+	
+	1.bet steps
+	2.spin wheel step
+	3.mini bonus   
+
+api- protected by admin
+
+redis-
+math generator -mini bonus or not
+
+questions to ask
+
+security-
+any problem you faced
+TTL
+how multithreading?
+how are you managing duplicacy user? 
+- redis layer(key)-managing idempotency
+- tableid, roundId, requestId
+
+why avro ?
+we can tune it as per our requirement
+light weighted
+maintains security
+compact binary data format
+compatiblity- backward, forward, full, none
+
+
+why kafka-
+
+append only behavior
+high throughput
+reliable
+replayed
+to prevent message 
+async communicate
+
+
+
+BETservice- wallet/thirdparty-integeration team to make bets and payment related things
+	    transaction
+
+at the end of bet stage sends api call over https to wallet
+using multithreading
+batch
+
+
+
+
+challenges - 
+due to network failure duplicate bets ,used redis layer to manage idempotency
+fallback mechanism
+
+services updating the same row of a table
+pessimistic lock-db side
+
+
+
+table service - all the configuration related things written here
+
+currency converter- third party
+common currency is euro
+
+
+
+
+AUTO mode on -automatically new round started
+configuration is done in table service , we have a scheduler here
+argo cd
+
+
+
+
+
+
+
+
+
